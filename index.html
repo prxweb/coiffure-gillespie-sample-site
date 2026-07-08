@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coiffure Gillespie — Barbershop & Coiffure · NDG, Montréal</title>
+<meta name="description" content="Coiffure Gillespie — a neighbourhood barbershop on Sherbrooke West in Notre-Dame-de-Grâce, Montréal. Precision cuts, sharp fades and hot-towel straight-razor shaves." />
+
+<!-- Tailwind (per project defaults) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonts: Pinyon Script (name, from storefront sign) · Fraunces (display) · Work Sans (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  /* ============================================================
+     THEME TOKENS — derived from the Coiffure Gillespie storefront
+     (hunter-green awning · cream script · red brick · brass)
+     ============================================================ */
+  :root{
+    --green-900:#12261c;
+    --green-800:#1c3a2b;   /* awning green — primary */
+    --green-700:#264a39;
+    --green-600:#33604a;
+
+    --cream:#f4efe2;       /* sign lettering / page base */
+    --cream-100:#efe7d5;
+    --cream-200:#e6dcc4;
+
+    --brick:#a34e37;       /* facade brick — CTA accent */
+    --brick-600:#8c4029;
+    --brass:#c79a54;       /* barbershop hardware — fine accents */
+
+    --ink:#211f18;
+    --muted:#6f6858;
+
+    /* spacing scale */
+    --s-1:.5rem; --s-2:1rem; --s-3:1.5rem; --s-4:2rem;
+    --s-6:3rem;  --s-8:4.5rem; --s-10:6rem; --s-12:8rem;
+
+    --maxw:1160px;
+
+    /* layered, colour-tinted shadows */
+    --shadow-sm:0 1px 2px rgba(18,38,28,.10), 0 4px 14px -6px rgba(18,38,28,.18);
+    --shadow-md:0 6px 22px -10px rgba(18,38,28,.35), 0 22px 48px -24px rgba(18,38,28,.40);
+    --shadow-brick:0 10px 26px -12px rgba(140,64,41,.55);
+
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Work Sans",system-ui,sans-serif;
+    font-weight:400;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* faint film grain for depth */
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:9999; pointer-events:none;
+    opacity:.05; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- type roles ---------- */
+  .script{font-family:"Pinyon Script",cursive;font-weight:400;line-height:.9}
+  .display{font-family:"Playfair Display",Georgia,serif;font-optical-sizing:auto}
+  .eyebrow{
+    font-family:"Work Sans",sans-serif;
+    font-size:.72rem; font-weight:600;
+    text-transform:uppercase; letter-spacing:.28em;
+    color:var(--brick);
+  }
+  .eyebrow.on-dark{color:var(--brass)}
+
+  h1,h2,h3{margin:0}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:clamp(1.25rem,5vw,2.5rem)}
+  .section{padding-block:clamp(3.5rem,9vw,var(--s-10))}
+
+  /* signature: barber-pole stripe */
+  .pole{
+    width:9px; border-radius:6px;
+    background:repeating-linear-gradient(
+      -45deg,
+      var(--brick) 0 9px,
+      var(--cream) 9px 18px,
+      var(--green-800) 18px 27px,
+      var(--cream) 27px 36px
+    );
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.15), var(--shadow-sm);
+  }
+  .pole-rule{
+    height:6px; width:100%; border-radius:6px;
+    background:repeating-linear-gradient(
+      -45deg,
+      var(--brick) 0 10px,
+      var(--cream-100) 10px 20px,
+      var(--green-700) 20px 30px,
+      var(--cream-100) 30px 40px
+    );
+    opacity:.9;
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;
+    font-family:"Work Sans",sans-serif;font-weight:600;
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    padding:.95rem 1.6rem;border-radius:2px;cursor:pointer;border:0;
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), background-color .35s var(--ease), color .35s var(--ease);
+  }
+  .btn-primary{background:var(--brick);color:var(--cream);box-shadow:var(--shadow-brick)}
+  .btn-primary:hover{transform:translateY(-3px);background:var(--brick-600)}
+  .btn-primary:active{transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(244,239,226,.5)}
+  .btn-ghost:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--cream)}
+  .btn:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+  .btn .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    transition:background-color .4s var(--ease), box-shadow .4s var(--ease), padding .4s var(--ease);
+    padding-block:1.1rem;
+  }
+  header.nav.scrolled{
+    background:rgba(18,38,28,.94);
+    box-shadow:0 10px 30px -18px rgba(0,0,0,.6);
+    backdrop-filter:blur(8px);
+    padding-block:.6rem;
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-link{
+    font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--cream);position:relative;padding-block:.3rem;
+    transition:color .3s var(--ease);
+  }
+  .nav-link::after{
+    content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;
+    background:var(--brass);transform:scaleX(0);transform-origin:left;
+    transition:transform .35s var(--ease);
+  }
+  .nav-link:hover{color:#fff}
+  .nav-link:hover::after{transform:scaleX(1)}
+  .nav-link:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+  .brand{display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--cream)}
+  .brand .script{font-size:2.55rem;line-height:1.3;padding-bottom:.05em}
+  .brand small{font-size:.58rem;letter-spacing:.34em;text-transform:uppercase;opacity:.8;margin-top:.55rem}
+  .lang{
+    display:inline-flex;align-items:center;gap:.4rem;
+    font-size:.72rem;font-weight:600;letter-spacing:.14em;
+    color:var(--cream);background:transparent;border:1px solid rgba(244,239,226,.4);
+    padding:.42rem .7rem;border-radius:2px;cursor:pointer;
+    transition:transform .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease);
+  }
+  .lang:hover{transform:translateY(-2px);border-color:var(--brass);background:rgba(199,154,84,.14)}
+  .lang:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-img{position:absolute;inset:0;z-index:0}
+  .hero-img img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .hero-img::after{ /* neutral darken for text legibility — no colour tint */
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(120% 90% at 70% 10%, rgba(0,0,0,.12), transparent 60%),
+      linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.16) 38%, rgba(0,0,0,.82) 100%);
+  }
+  .hero-content{position:relative;z-index:2;color:var(--cream);width:100%;padding-bottom:clamp(3rem,8vw,6rem)}
+  .hero-name{font-family:"Pinyon Script",cursive;color:var(--cream);font-size:clamp(2.9rem,7.5vw,5.4rem);line-height:1;margin-bottom:1rem;text-shadow:0 12px 44px rgba(0,0,0,.5)}
+  .hero-eyebrow{display:flex;align-items:center;gap:.85rem;margin-bottom:1.4rem}
+  .hero-eyebrow .line{height:1px;width:46px;background:var(--brass)}
+  .hero h1{font-weight:500;letter-spacing:-.02em}
+  .hero .l1,.hero .l3{
+    display:block;font-family:"Playfair Display",serif;text-transform:uppercase;
+    font-size:clamp(3.1rem,11vw,7.4rem);line-height:.9;font-weight:600;
+  }
+  .hero .l2{
+    display:block;font-family:"Pinyon Script",cursive;color:var(--brass);
+    font-size:clamp(3rem,11vw,7rem);line-height:.8;margin:.1em 0 .05em;
+    padding-left:.15em;
+  }
+  .hero-sub{max-width:34rem;margin-top:1.6rem;font-size:1.05rem;color:rgba(244,239,226,.9)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+
+  /* Prospect Sample Mode marker — distressed "SAMPLE SITE" rubber stamp (hero only) */
+  .stamp{
+    position:absolute;top:clamp(90px,13vh,146px);right:clamp(18px,4.5vw,68px);
+    z-index:4;pointer-events:none;transform:rotate(-14deg);
+    color:var(--brick);border:4px solid var(--brick);border-radius:12px;
+    padding:.74rem 1.75rem .84rem;text-align:center;
+    font-family:"Work Sans",sans-serif;font-weight:700;
+    font-size:clamp(1.6rem,3.7vw,2.4rem);line-height:1.02;
+    text-transform:uppercase;letter-spacing:.16em;opacity:.72;
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='170'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' seed='6' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1 1 1 1 1 0 1 1 1 1 0 1 1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='170'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' seed='6' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1 1 1 1 1 0 1 1 1 1 0 1 1 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix type='matrix' values='0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+    -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  }
+  .stamp::before{content:"";position:absolute;inset:5px;border:2px solid var(--brick);border-radius:8px}
+  @media (max-width:760px){
+    .stamp{font-size:1.2rem;top:74px;right:14px;padding:.55rem 1.05rem .62rem;letter-spacing:.14em}
+  }
+  .scroll-cue{
+    position:absolute;right:clamp(1.25rem,5vw,2.5rem);bottom:2rem;z-index:2;
+    color:var(--cream);font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;
+    writing-mode:vertical-rl;display:flex;align-items:center;gap:.8rem;opacity:.8;
+  }
+  .scroll-cue .ln{height:52px;width:1px;background:linear-gradient(var(--brass),transparent)}
+
+  /* ---------- intro ---------- */
+  .intro{background:var(--cream);text-align:center}
+  .intro .inner{max-width:44rem;margin:0 auto}
+  .intro h2{
+    font-family:"Playfair Display",serif;font-weight:400;letter-spacing:-.02em;
+    font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.12;margin:1.1rem 0 1.3rem;color:var(--green-900);
+  }
+  .intro p{color:var(--muted);font-size:1.08rem}
+  .intro .btn{margin-top:2rem}
+  .intro .pole-wrap{display:flex;justify-content:center;margin-top:2.6rem}
+  .intro .pole-rule{max-width:120px}
+
+  /* ---------- info strip ---------- */
+  .info{background:var(--green-800);color:var(--cream);position:relative}
+  .info .grid{display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
+  .info .cell .k{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}
+  .info .cell .k .pole{height:24px}
+  .info .cell h3{font-family:"Work Sans";font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+  .info .cell p{font-size:1.02rem;color:rgba(244,239,226,.92)}
+  .info .cell a{color:rgba(244,239,226,.92);transition:color .3s var(--ease)}
+  .info .cell a:hover{color:#fff}
+  .info .map{position:relative;border-radius:4px;overflow:hidden;box-shadow:var(--shadow-md);border:1px solid rgba(199,154,84,.3);min-height:210px;background:var(--green-700)}
+  .info .map::before{content:"View map ↗";position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;color:var(--brass);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+  .info .map iframe{position:relative;z-index:1;display:block;width:100%;height:100%;min-height:210px;border:0;filter:grayscale(.35) sepia(.15)}
+
+  /* ---------- full-bleed image bands ---------- */
+  .band{position:relative;height:clamp(320px,52vw,560px);overflow:hidden}
+  .band img{width:100%;height:100%;object-fit:cover}
+  .band::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(75% 120% at 50% 50%, rgba(0,0,0,.44), rgba(0,0,0,.08))}
+  .band-quote{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem}
+  .band-quote .script{color:var(--cream);font-size:clamp(2.4rem,7vw,4.6rem);text-shadow:0 12px 40px rgba(0,0,0,.4)}
+
+  /* ---------- services ---------- */
+  .services{background:var(--cream-100)}
+  .services .head{text-align:center;max-width:40rem;margin:0 auto clamp(2.2rem,5vw,3.4rem)}
+  .services .head h2{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.02em;color:var(--green-900);margin-top:.9rem}
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2rem,6vw,5rem)}
+  .item{
+    display:flex;flex-direction:column;gap:.35rem;
+    padding:1.5rem 0;border-bottom:1px solid rgba(111,104,88,.24);
+  }
+  .item .row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+  .item h3{font-family:"Playfair Display",serif;font-weight:500;font-size:1.28rem;color:var(--green-900)}
+  .item .tag{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brick);font-weight:600;white-space:nowrap}
+  .item p{color:var(--muted);font-size:.96rem;line-height:1.55}
+  .menu-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:2.2rem;font-style:italic}
+
+  /* ---------- experience / three pillars ---------- */
+  .exp{background:var(--cream)}
+  .exp .head{max-width:42rem;margin:0 auto clamp(2.4rem,5vw,3.6rem);text-align:center}
+  .exp .head h2{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.02em;color:var(--green-900);margin-top:.9rem}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,2.2rem)}
+  .pillar{
+    background:#fff;border-radius:4px;overflow:hidden;
+    box-shadow:var(--shadow-sm);
+    transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+    display:flex;flex-direction:column;
+  }
+  .pillar:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+  .pillar .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+  .pillar .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+  .pillar:hover .ph img{transform:scale(1.06)}
+  .pillar .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.5));}
+  .pillar .ph .num{position:absolute;top:.9rem;left:1rem;z-index:2;font-family:"Playfair Display",serif;font-style:italic;color:var(--cream);font-size:1.1rem;opacity:.9}
+  .pillar .body{padding:1.5rem 1.5rem 1.9rem}
+  .pillar h3{font-family:"Playfair Display",serif;font-weight:500;font-size:1.4rem;color:var(--green-900);margin-bottom:.6rem}
+  .pillar p{color:var(--muted);font-size:.98rem}
+
+  /* ---------- footer ---------- */
+  footer.ft{background:var(--green-900);color:var(--cream);position:relative;overflow:hidden}
+  footer.ft .pole-rule{opacity:.85}
+  .ft-top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start;padding-block:clamp(3rem,7vw,5rem)}
+  .ft .brandblock .script{font-size:3.6rem;color:var(--cream);display:block;line-height:.9}
+  .ft .brandblock .tag{margin-top:.6rem;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+  .ft .brandblock p{margin-top:1.2rem;color:rgba(244,239,226,.7);max-width:26rem;font-size:.98rem}
+  .ft h4{font-family:"Work Sans";font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin-bottom:1rem}
+  .ft .col p, .ft .col a{color:rgba(244,239,226,.82);font-size:.98rem;display:block;margin-bottom:.55rem;transition:color .3s var(--ease)}
+  .ft .col a:hover{color:#fff}
+  .ft .btn{margin-top:.6rem}
+  .ft-bottom{
+    border-top:1px solid rgba(244,239,226,.14);
+    padding-block:1.6rem;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;
+    align-items:center;justify-content:space-between;
+    font-size:.78rem;color:rgba(244,239,226,.55);
+  }
+  .ft-bottom .preview{color:rgba(199,154,84,.85);letter-spacing:.04em}
+
+  /* ---------- scroll reveal ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease), transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}
+  .reveal.d2{transition-delay:.16s}
+  .reveal.d3{transition-delay:.24s}
+
+  /* ---------- mobile nav ---------- */
+  .menu-btn{display:none;background:transparent;border:0;cursor:pointer;color:var(--cream);padding:.4rem}
+  .menu-btn span{display:block;width:24px;height:2px;background:currentColor;margin:5px 0;transition:transform .3s var(--ease),opacity .3s var(--ease)}
+
+  @media (max-width:900px){
+    .info .grid{grid-template-columns:1fr 1fr}
+    .info .map{grid-column:1/-1;min-height:220px}
+    .ft-top{grid-template-columns:1fr 1fr}
+    .ft .brandblock{grid-column:1/-1}
+  }
+  @media (max-width:760px){
+    .nav-links.desktop{
+      position:fixed;inset:0;top:0;z-index:90;
+      flex-direction:column;justify-content:center;gap:2rem;
+      background:rgba(18,38,28,.98);backdrop-filter:blur(6px);
+      transform:translateY(-100%);transition:transform .5s var(--ease);
+    }
+    .nav-links.desktop.open{transform:translateY(0)}
+    .nav-links.desktop .nav-link{font-size:1.1rem}
+    .menu-btn{display:block;z-index:95}
+    .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .menu-btn.open span:nth-child(2){opacity:0}
+    .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .menu{grid-template-columns:1fr;gap:0}
+    .pillars{grid-template-columns:1fr}
+    .info .grid{grid-template-columns:1fr}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn,.pillar,.nav-link::after,.pillar .ph img{transition:none}
+  }
+
+  /* ---------- sample-site modal ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:1000;
+    display:flex;align-items:center;justify-content:center;padding:1.5rem;
+    background:rgba(12,26,20,.72);backdrop-filter:blur(5px);
+    animation:overlayIn .35s var(--ease) both;
+  }
+  .modal-overlay[hidden]{display:none}
+  .modal-card{
+    position:relative;width:100%;max-width:30rem;
+    background:var(--cream);border-radius:8px;text-align:center;
+    padding:clamp(2rem,5vw,2.9rem);
+    border:1px solid rgba(199,154,84,.4);
+    box-shadow:0 34px 80px -22px rgba(12,26,20,.62), 0 12px 26px -14px rgba(12,26,20,.5);
+    animation:cardIn .45s var(--ease) both;
+  }
+  .modal-card .eyebrow{display:block;margin-bottom:.7rem}
+  .modal-title{font-family:"Playfair Display",serif;font-weight:500;letter-spacing:-.01em;color:var(--green-900);font-size:clamp(1.55rem,4vw,2.05rem);line-height:1.1}
+  .modal-rule{max-width:96px;margin:1.05rem auto 1.25rem}
+  .modal-body{color:var(--muted);font-size:1rem;line-height:1.7}
+  .modal-card .btn{margin-top:1.7rem}
+  .modal-foot{margin-top:1.25rem;font-size:.74rem;color:var(--muted);opacity:.85}
+  .modal-close{
+    position:absolute;top:.6rem;right:.6rem;width:2.3rem;height:2.3rem;border-radius:50%;
+    border:0;cursor:pointer;background:transparent;color:var(--muted);
+    font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center;
+    transition:transform .3s var(--ease), background-color .3s var(--ease), color .3s var(--ease);
+  }
+  .modal-close:hover{background:rgba(163,78,55,.12);color:var(--brick);transform:rotate(90deg)}
+  .modal-close:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+  body.modal-open{overflow:hidden}
+  @keyframes overlayIn{from{opacity:0}to{opacity:1}}
+  @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .modal-overlay,.modal-card{animation:none}
+    .modal-close{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SAMPLE-SITE MODAL ============ -->
+<div class="modal-overlay" id="sampleModal" role="dialog" aria-modal="true" aria-labelledby="sm-title" aria-describedby="sm-body">
+  <div class="modal-card">
+    <button class="modal-close" id="sm-close" type="button" aria-label="Close">&times;</button>
+    <span class="eyebrow" data-en="Design preview" data-fr="Aperçu">Design preview</span>
+    <h2 class="modal-title" id="sm-title" data-en="You're viewing a sample" data-fr="Vous consultez un exemple">You're viewing a sample</h2>
+    <div class="pole-rule modal-rule"></div>
+    <p class="modal-body" id="sm-body" data-en="This is a design preview of a website for Coiffure Gillespie, created by Parallex Web Studio. It's not the shop's official site — just an example of what their online presence could look like." data-fr="Ceci est un aperçu de site web conçu pour Coiffure Gillespie par Parallex Web Studio. Ce n'est pas le site officiel du salon — simplement un exemple de ce à quoi leur présence en ligne pourrait ressembler.">This is a design preview of a website for Coiffure Gillespie, created by Parallex Web Studio. It's not the shop's official site — just an example of what their online presence could look like.</p>
+    <button class="btn btn-primary" id="sm-ok" type="button"><span class="dot"></span><span data-en="View the preview" data-fr="Voir l'aperçu">View the preview</span></button>
+    <p class="modal-foot" data-en="Not affiliated with or endorsed by Coiffure Gillespie." data-fr="Sans affiliation ni approbation de Coiffure Gillespie.">Not affiliated with or endorsed by Coiffure Gillespie.</p>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <nav class="nav-links desktop" id="navmenu" aria-label="Primary">
+      <a class="nav-link" href="#services" data-en="Services" data-fr="Services">Services</a>
+      <a class="nav-link" href="#shop" data-en="The Shop" data-fr="Le Salon">The Shop</a>
+      <a class="nav-link" href="#visit" data-en="Visit" data-fr="Nous trouver">Visit</a>
+    </nav>
+
+    <a class="brand" href="#top" aria-label="Coiffure Gillespie — home">
+      <span class="script">Coiffure Gillespie</span>
+      <small data-en="Barbier · NDG · Montréal" data-fr="Barbier · NDG · Montréal">Barbier · NDG · Montréal</small>
+    </a>
+
+    <div style="display:flex;align-items:center;gap:1rem">
+      <a class="nav-link" href="tel:+15144878808" data-en="Book" data-fr="Réserver">Book</a>
+      <button class="lang" id="lang" aria-label="Switch to French"><span id="lang-label">FR</span></button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1512864084360-7c0c4d0a0845?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920" alt="Barber giving a client a fresh cut" />
+  </div>
+  <div class="stamp" role="note" aria-label="Sample site — design preview" data-en="SAMPLE<br>SITE" data-fr="APERÇU">SAMPLE<br>SITE</div>
+  <div class="wrap hero-content">
+    <div class="hero-name script">Coiffure Gillespie</div>
+    <div class="hero-eyebrow">
+      <span class="line"></span>
+      <span class="eyebrow on-dark" data-en="Notre-Dame-de-Grâce · Sherbrooke West" data-fr="Notre-Dame-de-Grâce · Sherbrooke Ouest">Notre-Dame-de-Grâce · Sherbrooke West</span>
+    </div>
+    <h1>
+      <span class="l1">Look</span>
+      <span class="l2">sharp,</span>
+      <span class="l3" data-en="Stay classic" data-fr="Restez classe">Stay classic</span>
+    </h1>
+    <p class="hero-sub" data-en="Barbershop &amp; coiffure on Sherbrooke West — precision cuts, clean fades and a proper hot-towel finish." data-fr="Barbier &amp; coiffure sur Sherbrooke Ouest — coupes précises, dégradés nets et une vraie finition à la serviette chaude.">Barbershop &amp; coiffure on Sherbrooke West — precision cuts, clean fades and a proper hot-towel finish.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="tel:+15144878808"><span class="dot"></span><span data-en="Call to book" data-fr="Réserver par téléphone">Call to book</span></a>
+      <a class="btn btn-ghost" href="#services" data-en="See services" data-fr="Voir les services">See services</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="ln"></span><span data-en="Scroll" data-fr="Défiler">Scroll</span></div>
+</section>
+
+<!-- ============ INTRO ============ -->
+<section class="section intro">
+  <div class="wrap">
+    <div class="inner">
+      <span class="eyebrow reveal" data-en="Classic cuts, done right" data-fr="La coupe classique, bien faite">Classic cuts, done right</span>
+      <h2 class="reveal d1" data-en="A neighbourhood barbershop with an eye for detail." data-fr="Un salon de quartier, soucieux du détail.">A neighbourhood barbershop with an eye for detail.</h2>
+      <p class="reveal d2" data-en="Coiffure Gillespie is the kind of barbershop the neighbourhood keeps coming back to. Walk in for a classic cut or a modern fade, settle into the chair, and let steady hands and a straight razor do the rest — no fuss, just a clean finish every time." data-fr="Coiffure Gillespie, c'est le genre de barbier où le quartier revient. Passez pour une coupe classique ou un dégradé moderne, installez-vous dans le fauteuil et laissez faire des mains sûres et un rasoir droit — sans chichi, une finition nette à chaque visite.">Coiffure Gillespie is the kind of barbershop the neighbourhood keeps coming back to. Walk in for a classic cut or a modern fade, settle into the chair, and let steady hands and a straight razor do the rest — no fuss, just a clean finish every time.</p>
+      <div class="reveal d2">
+        <a class="btn btn-primary" href="tel:+15144878808"><span class="dot"></span><span data-en="Call (514) 487-8808" data-fr="Appeler le (514) 487-8808">Call (514) 487-8808</span></a>
+      </div>
+      <div class="pole-wrap reveal d3"><div class="pole-rule"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INFO STRIP ============ -->
+<section class="section info" id="visit">
+  <div class="wrap">
+    <div class="grid">
+      <div class="cell reveal">
+        <div class="k"><span class="pole"></span><h3 data-en="Telephone" data-fr="Téléphone">Telephone</h3></div>
+        <p><a href="tel:+15144878808">(514) 487-8808</a></p>
+      </div>
+      <div class="cell reveal d1">
+        <div class="k"><span class="pole"></span><h3 data-en="Hours" data-fr="Heures">Hours</h3></div>
+        <p data-en="Walk-ins welcome — call ahead to confirm today's hours." data-fr="Sans rendez-vous — appelez pour confirmer les heures du jour.">Walk-ins welcome — call ahead to confirm today's hours.</p>
+      </div>
+      <div class="cell reveal d2">
+        <div class="k"><span class="pole"></span><h3 data-en="Location" data-fr="Adresse">Location</h3></div>
+        <p><a href="https://maps.google.com/?q=6246+Rue+Sherbrooke+O,+Montréal,+QC+H4B+1M2" target="_blank" rel="noopener">6246 Rue Sherbrooke O<br />Montréal, QC H4B 1M2</a></p>
+      </div>
+      <div class="cell map reveal d3">
+        <iframe title="Map to Coiffure Gillespie" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=6246%20Rue%20Sherbrooke%20O,%20Montr%C3%A9al,%20QC%20H4B%201M2&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMAGE BAND 1 ============ -->
+<section class="band">
+  <img src="https://images.unsplash.com/photo-1549271568-e87e07c5406b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920" alt="Barber's scissors and combs" />
+  <div class="band-quote"><span class="script">Sharp is a habit.</span></div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow reveal" data-en="In the chair" data-fr="Au fauteuil">In the chair</span>
+      <h2 class="reveal d1" data-en="Services" data-fr="Services">Services</h2>
+    </div>
+
+    <div class="menu">
+      <div class="item reveal">
+        <div class="row"><h3 data-en="Haircut" data-fr="Coupe">Haircut</h3><span class="tag" data-en="Signature" data-fr="Signature">Signature</span></div>
+        <p data-en="Scissor or clipper cut, shaped to your head and finished with a razor neckline." data-fr="Aux ciseaux ou à la tondeuse, adaptée à votre tête et finie au rasoir sur la nuque.">Scissor or clipper cut, shaped to your head and finished with a razor neckline.</p>
+      </div>
+      <div class="item reveal d1">
+        <div class="row"><h3 data-en="Skin Fade" data-fr="Dégradé américain">Skin Fade</h3><span class="tag" data-en="Popular" data-fr="Populaire">Popular</span></div>
+        <p data-en="A clean, blended fade — high, mid or low, exactly where you want it." data-fr="Un dégradé net et fondu — haut, moyen ou bas, là où vous le voulez.">A clean, blended fade — high, mid or low, exactly where you want it.</p>
+      </div>
+      <div class="item reveal">
+        <div class="row"><h3 data-en="Beard &amp; Moustache Trim" data-fr="Taille barbe &amp; moustache">Beard &amp; Moustache Trim</h3></div>
+        <p data-en="Shaped, lined and tidied to match your cut." data-fr="Taillée, dessinée et nette, en accord avec votre coupe.">Shaped, lined and tidied to match your cut.</p>
+      </div>
+      <div class="item reveal d1">
+        <div class="row"><h3 data-en="Hot-Towel Straight-Razor Shave" data-fr="Rasage rasoir droit &amp; serviette chaude">Hot-Towel Straight-Razor Shave</h3></div>
+        <p data-en="Hot towel, warm lather and a close, traditional straight-razor shave." data-fr="Serviette chaude, mousse tiède et un rasage de près au rasoir droit.">Hot towel, warm lather and a close, traditional straight-razor shave.</p>
+      </div>
+      <div class="item reveal">
+        <div class="row"><h3 data-en="Kids' Cut" data-fr="Coupe enfant">Kids' Cut</h3></div>
+        <p data-en="Patient, no-stress cuts for the young ones." data-fr="Des coupes patientes et sans stress pour les petits.">Patient, no-stress cuts for the young ones.</p>
+      </div>
+      <div class="item reveal d1">
+        <div class="row"><h3 data-en="Wash &amp; Style" data-fr="Shampoing &amp; coiffage">Wash &amp; Style</h3></div>
+        <p data-en="A wash, a blow-dry and a finish that holds." data-fr="Un shampoing, un brushing et une finition qui tient.">A wash, a blow-dry and a finish that holds.</p>
+      </div>
+    </div>
+
+    <p class="menu-note reveal" data-en="Prices vary by service — call (514) 487-8808 for today's rates." data-fr="Les tarifs varient selon le service — appelez le (514) 487-8808.">Prices vary by service — call (514) 487-8808 for today's rates.</p>
+  </div>
+</section>
+
+<!-- ============ IMAGE BAND 2 ============ -->
+<section class="band">
+  <img src="https://images.unsplash.com/photo-1559470353-ba688e957f34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920" alt="Inside the barbershop" />
+  <div class="band-quote"><span class="script">The hot-towel finish.</span></div>
+</section>
+
+<!-- ============ EXPERIENCE / PILLARS ============ -->
+<section class="section exp" id="shop">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow reveal" data-en="Why Gillespie" data-fr="Pourquoi Gillespie">Why Gillespie</span>
+      <h2 class="reveal d1" data-en="Old-school craft, done properly." data-fr="Le savoir-faire à l'ancienne, bien fait.">Old-school craft, done properly.</h2>
+    </div>
+
+    <div class="pillars">
+      <article class="pillar reveal">
+        <div class="ph">
+          <img src="https://images.unsplash.com/photo-1639018107266-95ed1beebc3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="Vintage barber chair" />
+          <span class="num display">01</span>
+        </div>
+        <div class="body">
+          <h3 data-en="The Chair" data-fr="Le fauteuil">The Chair</h3>
+          <p data-en="Settle in. No rushing, no upsell — just a proper cut and a bit of quiet on Sherbrooke West." data-fr="Installez-vous. Sans précipitation ni vente forcée — juste une bonne coupe et un moment de calme sur Sherbrooke Ouest.">Settle in. No rushing, no upsell — just a proper cut and a bit of quiet on Sherbrooke West.</p>
+        </div>
+      </article>
+      <article class="pillar reveal d1">
+        <div class="ph">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="Barber shaping a beard" />
+          <span class="num display">02</span>
+        </div>
+        <div class="body">
+          <h3 data-en="The Craft" data-fr="Le métier">The Craft</h3>
+          <p data-en="Fades, classics, beard work and straight-razor finishes — the fundamentals, done right." data-fr="Dégradés, classiques, barbe et finitions au rasoir droit — les fondamentaux, bien exécutés.">Fades, classics, beard work and straight-razor finishes — the fundamentals, done right.</p>
+        </div>
+      </article>
+      <article class="pillar reveal d2">
+        <div class="ph">
+          <img src="https://images.unsplash.com/photo-1460902316490-dcc257d2adfb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="Barber cutting a client's hair" />
+          <span class="num display">03</span>
+        </div>
+        <div class="body">
+          <h3 data-en="The Neighbourhood" data-fr="Le quartier">The Neighbourhood</h3>
+          <p data-en="A local fixture in NDG — the kind of barbershop the neighbourhood is glad to still have." data-fr="Une institution locale de NDG — le genre de barbier que le quartier est heureux d'avoir encore.">A local fixture in NDG — the kind of barbershop the neighbourhood is glad to still have.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<div class="pole-rule" style="border-radius:0"></div>
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="brandblock">
+        <span class="script">Coiffure Gillespie</span>
+        <div class="tag" data-en="Barbershop &amp; coiffure · Notre-Dame-de-Grâce" data-fr="Barbier &amp; coiffure · Notre-Dame-de-Grâce">Barbershop &amp; coiffure · Notre-Dame-de-Grâce</div>
+        <p data-en="A classic barbershop on Sherbrooke West. Drop in for a cut, a fade or a hot-towel shave — the neighbourhood way." data-fr="Un barbier classique sur Sherbrooke Ouest. Passez pour une coupe, un dégradé ou un rasage à la serviette chaude — à la façon du quartier.">A classic barbershop on Sherbrooke West. Drop in for a cut, a fade or a hot-towel shave — the neighbourhood way.</p>
+      </div>
+
+      <div class="col">
+        <h4 data-en="Visit" data-fr="Nous trouver">Visit</h4>
+        <a href="https://maps.google.com/?q=6246+Rue+Sherbrooke+O,+Montréal,+QC+H4B+1M2" target="_blank" rel="noopener">6246 Rue Sherbrooke O<br />Montréal, QC H4B 1M2</a>
+        <a href="https://maps.google.com/?q=6246+Rue+Sherbrooke+O,+Montréal,+QC+H4B+1M2" target="_blank" rel="noopener" data-en="Get directions →" data-fr="Itinéraire →">Get directions →</a>
+      </div>
+
+      <div class="col">
+        <h4 data-en="Book" data-fr="Réserver">Book</h4>
+        <a href="tel:+15144878808">(514) 487-8808</a>
+        <p data-en="Walk-ins welcome — call to confirm hours." data-fr="Sans rendez-vous — appelez pour les heures.">Walk-ins welcome — call to confirm hours.</p>
+        <a class="btn btn-primary" href="tel:+15144878808"><span class="dot"></span><span data-en="Call to book" data-fr="Réserver">Call to book</span></a>
+      </div>
+    </div>
+
+    <div class="ft-bottom">
+      <span data-en="© 2026 Coiffure Gillespie · Montréal, QC" data-fr="© 2026 Coiffure Gillespie · Montréal, QC">© 2026 Coiffure Gillespie · Montréal, QC</span>
+      <span class="preview" data-en="Design preview by Parallex Web Studio — not an official website." data-fr="Aperçu conçu par Parallex Web Studio — site non officiel.">Design preview by Parallex Web Studio — not an official website.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---------- nav scroll state ---------- */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---------- mobile menu ---------- */
+  const menuBtn = document.getElementById('menuBtn');
+  const navmenu = document.getElementById('navmenu');
+  menuBtn.addEventListener('click', () => {
+    const open = navmenu.classList.toggle('open');
+    menuBtn.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  navmenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navmenu.classList.remove('open'); menuBtn.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', false);
+  }));
+
+  /* ---------- language toggle (EN default / FR) ---------- */
+  let lang = 'en';
+  const langBtn = document.getElementById('lang');
+  const langLabel = document.getElementById('lang-label');
+  function setLang(l){
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const v = el.getAttribute('data-' + l);
+      if (v !== null) el.innerHTML = v;
+    });
+    langLabel.textContent = l === 'en' ? 'FR' : 'EN';
+    langBtn.setAttribute('aria-label', l === 'en' ? 'Switch to French' : 'Passer en anglais');
+  }
+  langBtn.addEventListener('click', () => setLang(lang === 'en' ? 'fr' : 'en'));
+
+  /* ---------- scroll reveal ---------- */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.14, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  /* ---------- sample-site modal (shows every visit) ---------- */
+  (function(){
+    const modal = document.getElementById('sampleModal');
+    if(!modal) return;
+    let lastFocus = null;
+    function closeModal(){
+      modal.hidden = true;
+      document.body.classList.remove('modal-open');
+      if(lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function openModal(){
+      lastFocus = document.activeElement;
+      document.body.classList.add('modal-open');
+      modal.hidden = false;
+      const ok = document.getElementById('sm-ok');
+      if(ok) ok.focus();
+    }
+    document.getElementById('sm-close').addEventListener('click', closeModal);
+    document.getElementById('sm-ok').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => {
+      if(modal.hidden) return;
+      if(e.key === 'Escape'){ closeModal(); return; }
+      if(e.key === 'Tab'){
+        const f = Array.from(modal.querySelectorAll('button')).filter(el => !el.disabled);
+        if(!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+    openModal();
+  })();
+</script>
+</body>
+</html>
