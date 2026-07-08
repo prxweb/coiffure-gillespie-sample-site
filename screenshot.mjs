@@ -56,7 +56,9 @@ const page = await browser.newPage({ viewport: { width: VW, height: VH }, device
 await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
 await page.waitForTimeout(600);
 if (process.env.FR === '1') { await page.click('#lang'); await page.waitForTimeout(400); }
-if (process.env.CLICK) { await page.click(process.env.CLICK); await page.waitForTimeout(500); }
+for (const sel of (process.env.PRECLICK || '').split(',').filter(Boolean)) { await page.click(sel).catch(() => {}); await page.waitForTimeout(300); }
+if (process.env.SCROLLY) { await page.evaluate(y => window.scrollTo(0, y), Number(process.env.SCROLLY)); await page.waitForTimeout(500); }
+if (process.env.CLICK) { await page.click(process.env.CLICK).catch(() => {}); await page.waitForTimeout(500); }
 if (!FULL) {
   await page.waitForTimeout(600);
   await page.screenshot({ path: join(outDir, `screenshot-${n}${label}.png`) });

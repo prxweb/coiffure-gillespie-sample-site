@@ -118,7 +118,7 @@
     display:inline-flex;align-items:center;gap:.6rem;
     font-family:"Work Sans",sans-serif;font-weight:600;
     font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
-    padding:.95rem 1.6rem;border-radius:2px;cursor:pointer;border:0;
+    padding:.95rem 1.6rem;border-radius:2px;cursor:pointer;border:0;white-space:nowrap;
     transition:transform .35s var(--ease), box-shadow .35s var(--ease), background-color .35s var(--ease), color .35s var(--ease);
   }
   .btn-primary{background:var(--brick);color:var(--cream);box-shadow:var(--shadow-brick)}
@@ -136,8 +136,8 @@
     padding-block:1.1rem;
   }
   header.nav.scrolled{
-    background:rgba(18,38,28,.94);
-    box-shadow:0 10px 30px -18px rgba(0,0,0,.6);
+    background:rgba(18,38,28,.74);
+    box-shadow:0 10px 30px -18px rgba(0,0,0,.5);
     backdrop-filter:blur(8px);
     padding-block:.6rem;
   }
@@ -157,7 +157,7 @@
   .nav-link:hover::after{transform:scaleX(1)}
   .nav-link:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
   .brand{display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--cream)}
-  .brand .script{font-size:2.55rem;line-height:1.3;padding-bottom:.05em}
+  .brand .script{font-size:2.55rem;line-height:1.3;padding-bottom:.05em;white-space:nowrap}
   .brand small{font-size:.58rem;letter-spacing:.34em;text-transform:uppercase;opacity:.8;margin-top:.55rem}
   .lang{
     display:inline-flex;align-items:center;gap:.4rem;
@@ -168,6 +168,8 @@
   }
   .lang:hover{transform:translateY(-2px);border-color:var(--brass);background:rgba(199,154,84,.14)}
   .lang:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+  .nav-actions{display:flex;align-items:center;gap:1rem}
+  .mobile-only{display:none}
 
   /* ---------- hero ---------- */
   .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
@@ -241,6 +243,7 @@
   .info .cell p{font-size:1.02rem;color:rgba(244,239,226,.92)}
   .info .cell a{color:rgba(244,239,226,.92);transition:color .3s var(--ease)}
   .info .cell a:hover{color:#fff}
+  .addr{white-space:nowrap}
   .info .map{position:relative;border-radius:4px;overflow:hidden;box-shadow:var(--shadow-md);border:1px solid rgba(199,154,84,.3);min-height:210px;background:var(--green-700)}
   .info .map::before{content:"View map ↗";position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;color:var(--brass);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
   .info .map iframe{position:relative;z-index:1;display:block;width:100%;height:100%;min-height:210px;border:0;filter:grayscale(.35) sepia(.15)}
@@ -340,6 +343,13 @@
     .menu{grid-template-columns:1fr;gap:0}
     .pillars{grid-template-columns:1fr}
     .info .grid{grid-template-columns:1fr}
+    header.nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none}
+    .brand .script{font-size:1.65rem;line-height:1.1}
+    .brand small{display:none}
+    .nav-actions{gap:.55rem}
+    .book-desktop{display:none}
+    .nav-links.desktop .mobile-only{display:block}
+    .ft-top{grid-template-columns:1fr}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -378,6 +388,12 @@
   }
   .modal-close:hover{background:rgba(163,78,55,.12);color:var(--brick);transform:rotate(90deg)}
   .modal-close:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+  .modal-lang{position:absolute;top:1rem;left:1.15rem;display:flex;align-items:center;gap:.3rem;font-family:"Work Sans",sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+  .modal-lang button{background:transparent;border:0;cursor:pointer;color:var(--muted);font:inherit;letter-spacing:inherit;padding:.1rem .15rem;transition:color .25s var(--ease)}
+  .modal-lang button:hover{color:var(--brick)}
+  .modal-lang button.is-active{color:var(--brick);text-decoration:underline;text-underline-offset:3px}
+  .modal-lang button:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:2px}
+  .modal-lang span{opacity:.5}
   body.modal-open{overflow:hidden}
   @keyframes overlayIn{from{opacity:0}to{opacity:1}}
   @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
@@ -393,6 +409,11 @@
 <div class="modal-overlay" id="sampleModal" role="dialog" aria-modal="true" aria-labelledby="sm-title" aria-describedby="sm-body">
   <div class="modal-card">
     <button class="modal-close" id="sm-close" type="button" aria-label="Close">&times;</button>
+    <div class="modal-lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-setlang="en" class="is-active">EN</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-setlang="fr">FR</button>
+    </div>
     <span class="eyebrow" data-en="Design preview" data-fr="Aperçu">Design preview</span>
     <h2 class="modal-title" id="sm-title" data-en="You're viewing a sample" data-fr="Vous consultez un exemple">You're viewing a sample</h2>
     <div class="pole-rule modal-rule"></div>
@@ -409,6 +430,7 @@
       <a class="nav-link" href="#services" data-en="Services" data-fr="Services">Services</a>
       <a class="nav-link" href="#shop" data-en="The Shop" data-fr="Le Salon">The Shop</a>
       <a class="nav-link" href="#visit" data-en="Visit" data-fr="Nous trouver">Visit</a>
+      <a class="nav-link mobile-only" href="tel:+15144878808" data-en="Book" data-fr="Réserver">Book</a>
     </nav>
 
     <a class="brand" href="#top" aria-label="Coiffure Gillespie — home">
@@ -416,8 +438,8 @@
       <small data-en="Barbier · NDG · Montréal" data-fr="Barbier · NDG · Montréal">Barbier · NDG · Montréal</small>
     </a>
 
-    <div style="display:flex;align-items:center;gap:1rem">
-      <a class="nav-link" href="tel:+15144878808" data-en="Book" data-fr="Réserver">Book</a>
+    <div class="nav-actions">
+      <a class="nav-link book-desktop" href="tel:+15144878808" data-en="Book" data-fr="Réserver">Book</a>
       <button class="lang" id="lang" aria-label="Switch to French"><span id="lang-label">FR</span></button>
       <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -481,7 +503,7 @@
       </div>
       <div class="cell reveal d2">
         <div class="k"><span class="pole"></span><h3 data-en="Location" data-fr="Adresse">Location</h3></div>
-        <p><a href="https://maps.google.com/?q=6246+Rue+Sherbrooke+O,+Montréal,+QC+H4B+1M2" target="_blank" rel="noopener">6246 Rue Sherbrooke O<br />Montréal, QC H4B 1M2</a></p>
+        <p><a class="addr" href="https://maps.google.com/?q=6246+Rue+Sherbrooke+O,+Montréal,+QC+H4B+1M2" target="_blank" rel="noopener">6246 Rue Sherbrooke O<br />Montréal, QC H4B 1M2</a></p>
       </div>
       <div class="cell map reveal d3">
         <iframe title="Map to Coiffure Gillespie" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
@@ -553,7 +575,7 @@
     <div class="pillars">
       <article class="pillar reveal">
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1639018107266-95ed1beebc3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="Vintage barber chair" />
+          <img src="https://images.unsplash.com/photo-1546664278-c0a27e0cdc88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=900" alt="Classic barber chair in the shop" />
           <span class="num display">01</span>
         </div>
         <div class="body">
@@ -598,7 +620,7 @@
 
       <div class="col">
         <h4 data-en="Visit" data-fr="Nous trouver">Visit</h4>
-        <a href="https://maps.google.com/?q=6246+Rue+Sherbrooke+O,+Montréal,+QC+H4B+1M2" target="_blank" rel="noopener">6246 Rue Sherbrooke O<br />Montréal, QC H4B 1M2</a>
+        <a class="addr" href="https://maps.google.com/?q=6246+Rue+Sherbrooke+O,+Montréal,+QC+H4B+1M2" target="_blank" rel="noopener">6246 Rue Sherbrooke O<br />Montréal, QC H4B 1M2</a>
         <a href="https://maps.google.com/?q=6246+Rue+Sherbrooke+O,+Montréal,+QC+H4B+1M2" target="_blank" rel="noopener" data-en="Get directions →" data-fr="Itinéraire →">Get directions →</a>
       </div>
 
@@ -694,6 +716,12 @@
         if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
         else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
       }
+    });
+    modal.querySelectorAll('.modal-lang button').forEach(b => {
+      b.addEventListener('click', () => {
+        setLang(b.dataset.setlang);
+        modal.querySelectorAll('.modal-lang button').forEach(x => x.classList.toggle('is-active', x === b));
+      });
     });
     openModal();
   })();
