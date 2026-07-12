@@ -372,7 +372,8 @@
   /* ---------- sample-site modal ---------- */
   .modal-overlay{
     position:fixed;inset:0;z-index:1000;
-    display:flex;align-items:center;justify-content:center;padding:1.5rem;
+    display:flex;align-items:safe center;justify-content:center;padding:1.5rem;
+    overflow-y:auto;
     background:rgba(12,26,20,.72);backdrop-filter:blur(5px);
     animation:overlayIn .35s var(--ease) both;
   }
@@ -389,6 +390,12 @@
   .modal-title{font-family:"Playfair Display",serif;font-weight:500;letter-spacing:-.01em;color:var(--green-900);font-size:clamp(1.55rem,4vw,2.05rem);line-height:1.1}
   .modal-rule{max-width:96px;margin:1.05rem auto 1.25rem}
   .modal-body{color:var(--muted);font-size:1rem;line-height:1.7}
+  .modal-cta{margin-top:1.45rem;font-size:.92rem;line-height:1.65;color:var(--muted)}
+  .modal-cta strong{display:block;margin-bottom:.2rem;color:var(--green-900);font-weight:600;font-size:1rem;letter-spacing:-.005em}
+  .modal-cta a{color:var(--brick);text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(163,78,55,.35);transition:color .25s var(--ease),border-color .25s var(--ease)}
+  .modal-cta a:hover{color:#8f4230;border-bottom-color:currentColor}
+  .modal-cta a:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:2px}
+  .modal-cta a:active{color:var(--green-900)}
   .modal-card .btn{margin-top:1.7rem}
   .modal-foot{margin-top:1.25rem;font-size:.74rem;color:var(--muted);opacity:.85}
   .modal-close{
@@ -429,6 +436,7 @@
     <h2 class="modal-title" id="sm-title" data-en="You're viewing a sample" data-fr="Vous consultez un exemple">You're viewing a sample</h2>
     <div class="pole-rule modal-rule"></div>
     <p class="modal-body" id="sm-body" data-en="This is a design preview of a website for Coiffure Gillespie, created by Parallex Web Studio. It's not the shop's official site — just an example of what their online presence could look like." data-fr="Ceci est un aperçu de site web conçu pour Coiffure Gillespie par Parallex Web Studio. Ce n'est pas le site officiel du salon — simplement un exemple de ce à quoi leur présence en ligne pourrait ressembler.">This is a design preview of a website for Coiffure Gillespie, created by Parallex Web Studio. It's not the shop's official site — just an example of what their online presence could look like.</p>
+    <p class="modal-cta" data-en="<strong>Make your site a reality.</strong> Write to us at <a href='mailto:contact@parallexweb.com'>contact@parallexweb.com</a>, or visit us at <a href='https://parallexweb.com' target='_blank' rel='noopener'>parallexweb.com</a>." data-fr="<strong>Donnez vie à votre site.</strong> Écrivez-nous à <a href='mailto:contact@parallexweb.com'>contact@parallexweb.com</a>, ou visitez <a href='https://parallexweb.com' target='_blank' rel='noopener'>parallexweb.com</a>."><strong>Make your site a reality.</strong> Write to us at <a href='mailto:contact@parallexweb.com'>contact@parallexweb.com</a>, or visit us at <a href='https://parallexweb.com' target='_blank' rel='noopener'>parallexweb.com</a>.</p>
     <button class="btn btn-primary" id="sm-ok" type="button"><span class="dot"></span><span data-en="View the preview" data-fr="Voir l'aperçu">View the preview</span></button>
     <p class="modal-foot" data-en="Not affiliated with or endorsed by Coiffure Gillespie." data-fr="Sans affiliation ni approbation de Coiffure Gillespie.">Not affiliated with or endorsed by Coiffure Gillespie.</p>
   </div>
@@ -712,7 +720,7 @@
       document.body.classList.add('modal-open');
       modal.hidden = false;
       const ok = document.getElementById('sm-ok');
-      if(ok) ok.focus();
+      if(ok) ok.focus({preventScroll:true});
     }
     document.getElementById('sm-close').addEventListener('click', closeModal);
     document.getElementById('sm-ok').addEventListener('click', closeModal);
